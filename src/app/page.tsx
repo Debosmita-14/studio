@@ -4,7 +4,8 @@ import { ImageSolver } from '@/components/image-solver';
 import { AlgorithmGuide } from '@/components/algorithm-guide';
 import { SpeedTimer } from '@/components/speed-timer';
 import { NotationGuide } from '@/components/notation-guide';
-import { BrainCircuit, BookOpen, Timer, List } from 'lucide-react';
+import { BrainCircuit, BookOpen, Timer, List, Users } from 'lucide-react';
+import { Community } from '@/components/community';
 
 export default function Home() {
   return (
@@ -12,7 +13,7 @@ export default function Home() {
       <Header />
       <main className="flex-1 container mx-auto p-4 md:p-8">
         <Tabs defaultValue="solve" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 h-auto">
+          <TabsList className="grid w-full grid-cols-3 md:grid-cols-5 h-auto">
             <TabsTrigger value="solve" className="py-2 text-xs sm:text-sm">
               <BrainCircuit className="mr-2 h-4 w-4" /> Solve with AI
             </TabsTrigger>
@@ -24,6 +25,9 @@ export default function Home() {
             </TabsTrigger>
             <TabsTrigger value="notation" className="py-2 text-xs sm:text-sm">
               <List className="mr-2 h-4 w-4" /> Move Notation
+            </TabsTrigger>
+            <TabsTrigger value="community" className="py-2 text-xs sm:text-sm">
+              <Users className="mr-2 h-4 w-4" /> Community
             </TabsTrigger>
           </TabsList>
           <TabsContent value="solve" className="mt-6">
@@ -37,6 +41,9 @@ export default function Home() {
           </TabsContent>
           <TabsContent value="notation" className="mt-6">
             <NotationGuide />
+          </TabsContent>
+          <TabsContent value="community" className="mt-6">
+            <Community />
           </TabsContent>
         </Tabs>
       </main>

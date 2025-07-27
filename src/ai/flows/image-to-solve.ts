@@ -13,11 +13,12 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const ImageToSolveInputSchema = z.object({
-  photoDataUri: z
-    .string()
-    .describe(
-      'A photo of a Rubik\'s Cube, as a data URI that must include a MIME type and use Base64 encoding. Expected format: \'data:<mimetype>;base64,<encoded_data>\'.' // Properly escaped quotes.
-    ),
+  up: z.string().describe('Image of the Up face as a data URI.'),
+  down: z.string().describe('Image of the Down face as a data URI.'),
+  left: z.string().describe('Image of the Left face as a data URI.'),
+  right: z.string().describe('Image of the Right face as a data URI.'),
+  front: z.string().describe('Image of the Front face as a data URI.'),
+  back: z.string().describe('Image of the Back face as a data URI.'),
 });
 export type ImageToSolveInput = z.infer<typeof ImageToSolveInputSchema>;
 
@@ -36,16 +37,17 @@ const prompt = ai.definePrompt({
   name: 'imageToSolvePrompt',
   input: {schema: ImageToSolveInputSchema},
   output: {schema: ImageToSolveOutputSchema},
-  prompt: `You are an expert Rubik\'s Cube solver. Given an image of a Rubik\'s Cube, provide step-by-step instructions to solve it.
+  prompt: `You are an expert Rubik's Cube solver. Given images of the six faces of a Rubik's Cube, provide step-by-step instructions to solve it.
 
-Image: {{media url=photoDataUri}}
+Analyze the images to determine the current state of the Rubik's Cube. Generate a sequence of moves to solve the cube, using standard Rubik's Cube notation. Provide clear, concise instructions for each step. Ensure the solution is optimal and efficient. Format the output as a numbered list of moves.
 
-Follow these steps:
-1. Analyze the image to determine the current state of the Rubik\'s Cube.
-2. Generate a sequence of moves to solve the cube, using standard Rubik\'s Cube notation.
-3. Provide clear, concise instructions for each step.
-4. Ensure the solution is optimal and efficient.
-5. Format the output as a numbered list of moves.
+Here are the images for each face:
+- Front: {{media url=front}}
+- Back: {{media url=back}}
+- Up: {{media url=up}}
+- Down: {{media url=down}}
+- Left: {{media url=left}}
+- Right: {{media url=right}}
 `,
 });
 

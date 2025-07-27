@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, ChangeEvent } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,16 +12,29 @@ import { Loader, Upload, AlertCircle, Wand2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from './ui/skeleton';
 
+type CubeFace = 'front' | 'back' | 'up' | 'down' | 'left' | 'right';
+
 export function ImageSolver() {
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [imageData, setImageData] = useState<string | null>(null);
+  const [imagePreviews, setImagePreviews] = useState<Record<CubeFace, string | null>>({
+    front: null, back: null, up: null, down: null, left: null, right: null
+  });
+  const [imageData, setImageData] = useState<Record<CubeFace, string | null>>({
+    front: null, back: null, up: null, down: null, left: null, right: null
+  });
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ImageToSolveOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const fileInputRefs = {
+    front: useRef<HTMLInputElement>(null),
+    back: useRef<HTMLInputElement>(null),
+    up: useRef<HTMLInputElement>(null),
+    down: useRef<HTMLInputElement>(null),
+    left: useRef<HTMLInputElement>(null),
+    right: useRef<HTMLInputElement>(null),
+  };
   const { toast } = useToast();
 
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = (face: CubeFace) => (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       if (file.size > 4 * 1024 * 1024) { // 4MB limit for GenAI
@@ -36,8 +49,8 @@ export function ImageSolver() {
       const reader = new FileReader();
       reader.onloadend = () => {
         const dataUrl = reader.result as string;
-        setImagePreview(dataUrl);
-        setImageData(dataUrl);
+        setImagePreviews(prev => ({ ...prev, [face]: dataUrl }));
+        setImageData(prev => ({ ...prev, [face]: dataUrl }));
       };
       reader.readAsDataURL(file);
       setResult(null);
@@ -46,19 +59,21 @@ export function ImageSolver() {
   };
 
   const handleSolve = async () => {
-    if (!imageData) {
+    const allImagesPresent = Object.values(imageData).every(img => img !== null);
+    if (!allImagesPresent) {
       toast({
         variant: "destructive",
-        title: "No image selected",
-        description: "Please upload an image of your cube first.",
+        title: "Missing Images",
+        description: "Please upload an image for all six faces of the cube.",
       });
       return;
     }
+
     setLoading(true);
     setError(null);
     setResult(null);
     try {
-      const response = await imageToSolve({ photoDataUri: imageData });
+      const response = await imageToSolve(imageData as Record<CubeFace, string>);
       setResult(response);
     } catch (e: any) {
       setError(e.message || 'An unexpected error occurred.');
@@ -72,31 +87,37 @@ export function ImageSolver() {
     }
   };
 
+  const faces: CubeFace[] = ['front', 'back', 'up', 'down', 'left', 'right'];
+  const allImagesUploaded = Object.values(imageData).every(img => img !== null);
+
   return (
     <div className="grid md:grid-cols-2 gap-8 items-start">
       <Card>
         <CardHeader>
-          <CardTitle>1. Upload Cube Image</CardTitle>
-          <CardDescription>Upload a clear picture of your scrambled Rubik's Cube.</CardDescription>
+          <CardTitle>1. Upload Cube Images</CardTitle>
+          <CardDescription>Upload clear pictures for all six faces of your scrambled Rubik's Cube.</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="cube-image">Cube Image</Label>
-            <Input id="cube-image" type="file" accept="image/*" onChange={handleFileChange} ref={fileInputRef} className="file:text-primary"/>
+        <CardContent className="space-y-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            {faces.map((face) => (
+              <div key={face} className="space-y-2">
+                <Label htmlFor={`cube-image-${face}`} className="capitalize">{face} Face</Label>
+                <Input id={`cube-image-${face}`} type="file" accept="image/*" onChange={handleFileChange(face)} ref={fileInputRefs[face]} className="file:text-primary"/>
+                {imagePreviews[face] ? (
+                  <div className="relative aspect-square w-full mt-2 rounded-md overflow-hidden border-2 border-primary/50 shadow-inner">
+                    <Image src={imagePreviews[face]!} alt={`${face} face preview`} layout="fill" objectFit="cover" />
+                  </div>
+                ) : (
+                  <div className="relative aspect-square w-full mt-2 rounded-md border-dashed border-2 flex flex-col items-center justify-center text-muted-foreground bg-muted/30">
+                    <Upload className="h-8 w-8" />
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
-          {imagePreview ? (
-            <div className="relative aspect-square w-full mt-4 rounded-md overflow-hidden border-2 border-primary/50 shadow-inner">
-              <Image src={imagePreview} alt="Rubik's Cube preview" layout="fill" objectFit="cover" data-ai-hint="rubiks cube" />
-            </div>
-          ) : (
-             <div className="relative aspect-square w-full mt-4 rounded-md border-dashed border-2 flex flex-col items-center justify-center text-muted-foreground bg-muted/30">
-              <Upload className="h-12 w-12 mb-2" />
-              <p>Image preview will appear here</p>
-             </div>
-          )}
         </CardContent>
         <CardFooter>
-          <Button onClick={handleSolve} disabled={loading || !imageData} className="w-full">
+          <Button onClick={handleSolve} disabled={loading || !allImagesUploaded} className="w-full">
             {loading ? <Loader className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
             {loading ? 'Analyzing...' : 'Solve my Cube!'}
           </Button>
