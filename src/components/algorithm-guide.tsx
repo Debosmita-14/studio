@@ -64,8 +64,14 @@ export function AlgorithmGuide() {
                   </div>
                   <Separator />
                   <div>
-                    <h3 className="font-bold text-lg">3. Last Six Edges (LSE)</h3>
-                    <p className="text-muted-foreground">Solve the remaining six edges using only moves of the U-face and the M-slice.</p>
+                    <h3 className="font-bold text-lg">3. Corner-M-Slice-Edge (CMLL)</h3>
+                    <p className="text-muted-foreground">Orient and permute the last four corners using a set of algorithms. This step also orients the last six edges.</p>
+                    <Image src="https://placehold.co/600x400.png" alt="A Rubik's cube showing the last four corners solved." width={400} height={200} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="cube corners" />
+                  </div>
+                  <Separator />
+                  <div>
+                    <h3 className="font-bold text-lg">4. Last Six Edges (LSE)</h3>
+                    <p className="text-muted-foreground">Solve the remaining six edges using only moves of the U-face and the M-slice to complete the cube.</p>
                     <Image src="https://placehold.co/600x400.png" alt="A Rubik's cube with the last six edges being solved." width={400} height={200} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="cube edges" />
                   </div>
                 </div>
