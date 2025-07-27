@@ -11,6 +11,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Loader, Upload, AlertCircle, Wand2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from './ui/skeleton';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 type CubeFace = 'front' | 'back' | 'up' | 'down' | 'left' | 'right';
 
@@ -151,10 +152,24 @@ export function ImageSolver() {
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}
-          {result && (
-            <div>
-              <h3 className="font-bold mb-2">Solution Steps:</h3>
-              <pre className="bg-muted p-4 rounded-md whitespace-pre-wrap font-mono text-sm max-h-[400px] overflow-auto">{result.steps}</pre>
+          {result && result.steps && (
+            <div className="max-h-[500px] overflow-auto">
+              <Table>
+                <TableHeader className="sticky top-0 bg-card">
+                  <TableRow>
+                    <TableHead className="w-[100px]">Move</TableHead>
+                    <TableHead>Description</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {result.steps.map((step, index) => (
+                    <TableRow key={index}>
+                      <TableCell className="font-mono font-bold text-primary">{step.move}</TableCell>
+                      <TableCell>{step.description}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
             </div>
           )}
            {!loading && !result && !error && (

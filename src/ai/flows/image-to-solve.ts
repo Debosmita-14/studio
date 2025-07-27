@@ -22,10 +22,15 @@ const ImageToSolveInputSchema = z.object({
 });
 export type ImageToSolveInput = z.infer<typeof ImageToSolveInputSchema>;
 
+const SolutionStepSchema = z.object({
+    move: z.string().describe("The standard notation for the move (e.g., R, U', F2)."),
+    description: z.string().describe("A clear, beginner-friendly description of how to perform the move (e.g., 'Turn the right face clockwise.')."),
+});
+
 const ImageToSolveOutputSchema = z.object({
   steps: z
-    .string()
-    .describe('Step-by-step instructions to solve the Rubik\'s Cube.'),
+    .array(SolutionStepSchema)
+    .describe('An array of step-by-step instructions to solve the Rubik\'s Cube.'),
 });
 export type ImageToSolveOutput = z.infer<typeof ImageToSolveOutputSchema>;
 
@@ -37,9 +42,35 @@ const prompt = ai.definePrompt({
   name: 'imageToSolvePrompt',
   input: {schema: ImageToSolveInputSchema},
   output: {schema: ImageToSolveOutputSchema},
-  prompt: `You are an expert Rubik's Cube solver. Given images of the six faces of a Rubik's Cube, provide step-by-step instructions to solve it.
+  prompt: `You are an expert Rubik's Cube solver and a patient teacher for beginners. Given images of the six faces of a Rubik's Cube, provide step-by-step instructions to solve it.
 
-Analyze the images to determine the current state of the Rubik's Cube. Generate a sequence of moves to solve the cube, using standard Rubik's Cube notation. Provide clear, concise instructions for each step. Ensure the solution is optimal and efficient. Format the output as a numbered list of moves.
+Analyze the images to determine the current state of the Rubik's Cube. Generate a sequence of moves to solve the cube.
+
+For each move, you must provide two things:
+1. The standard notation (e.g., R, U', F2).
+2. A clear, beginner-friendly description of the move (e.g., "Turn the right face clockwise.").
+
+Your response must be an array of steps, where each step is an object containing the move and its description. Ensure the solution is optimal and efficient.
+
+Here are the definitions for the move descriptions:
+- R: Turn the right face clockwise.
+- R': Turn the right face counter-clockwise.
+- R2: Turn the right face twice (180 degrees).
+- L: Turn the left face clockwise.
+- L': Turn the left face counter-clockwise.
+- L2: Turn the left face twice (180 degrees).
+- U: Turn the up face clockwise.
+- U': Turn the up face counter-clockwise.
+- U2: Turn the up face twice (180 degrees).
+- D: Turn the down face clockwise.
+- D': Turn the down face counter-clockwise.
+- D2: Turn the down face twice (180 degrees).
+- F: Turn the front face clockwise.
+- F': Turn the front face counter-clockwise.
+- F2: Turn the front face twice (180 degrees).
+- B: Turn the back face clockwise.
+- B': Turn the back face counter-clockwise.
+- B2: Turn the back face twice (180 degrees).
 
 Here are the images for each face:
 - Front: {{media url=front}}
