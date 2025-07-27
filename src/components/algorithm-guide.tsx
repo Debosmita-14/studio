@@ -23,25 +23,25 @@ export function AlgorithmGuide() {
                   <div>
                     <h3 className="font-bold text-lg">1. Cross</h3>
                     <p className="text-muted-foreground">Solve the white cross on the bottom face, with edge pieces matching the side center pieces.</p>
-                    <Image src="https://placehold.co/400x200.png" alt="Cross" width={400} height={200} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="cube cross" />
+                    <Image src="https://placehold.co/400x200.png" alt="An image showing the first step of the CFOP method for solving a Rubik's Cube, which is creating a cross on one face." width={400} height={200} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="cube cross" />
                   </div>
                   <Separator />
                   <div>
                     <h3 className="font-bold text-lg">2. First Two Layers (F2L)</h3>
                     <p className="text-muted-foreground">Solve the first two layers simultaneously by pairing up a corner and an edge piece and inserting them.</p>
-                    <Image src="https://placehold.co/400x200.png" alt="F2L" width={400} height={200} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="cube layers" />
+                    <Image src="https://placehold.co/400x200.png" alt="An image showing the second step of the CFOP method, where the first two layers of the Rubik's Cube are solved." width={400} height={200} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="cube layers" />
                   </div>
                    <Separator />
                   <div>
                     <h3 className="font-bold text-lg">3. Orient Last Layer (OLL)</h3>
                     <p className="text-muted-foreground">Orient all the pieces of the last layer so that the top face is all one color (yellow).</p>
-                    <Image src="https://placehold.co/400x200.png" alt="OLL" width={400} height={200} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="cube top" />
+                    <Image src="https://placehold.co/400x200.png" alt="An image showing the third step of the CFOP method, Orient Last Layer (OLL), where the top layer of the Rubik's Cube is oriented to be a single color." width={400} height={200} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="cube top" />
                   </div>
                    <Separator />
                   <div>
                     <h3 className="font-bold text-lg">4. Permute Last Layer (PLL)</h3>
                     <p className="text-muted-foreground">Permute the pieces of the last layer to solve the cube completely.</p>
-                    <Image src="https://placehold.co/400x200.png" alt="PLL" width={400} height={200} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="cube solved" />
+                    <Image src="https://placehold.co/400x200.png" alt="An image showing the final step of the CFOP method, Permute Last Layer (PLL), resulting in a fully solved Rubik's Cube." width={400} height={200} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="cube solved" />
                   </div>
                 </div>
               </AccordionContent>
@@ -50,7 +50,7 @@ export function AlgorithmGuide() {
               <AccordionTrigger className="text-xl font-semibold">Roux Method</AccordionTrigger>
               <AccordionContent className="pt-4">
                 <p>The Roux method is another efficient speedsolving method known for its low move count. It involves building two blocks, solving the last six edges, and finally the last four corners.</p>
-                <Image src="https://placehold.co/600x300.png" alt="Roux Method" width={600} height={300} className="rounded-md mt-2 w-full" data-ai-hint="cube method" />
+                <Image src="https://placehold.co/600x300.png" alt="An image illustrating the Roux method for solving a Rubik's Cube, highlighting its block-building approach." width={600} height={300} className="rounded-md mt-2 w-full" data-ai-hint="cube method" />
               </AccordionContent>
             </AccordionItem>
           </Accordion>
