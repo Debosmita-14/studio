@@ -108,17 +108,17 @@ export default function Home() {
       <SidebarInset>
         <Header />
         <main className="flex-1 p-4 sm:p-6 md:p-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-            <div className="lg:col-span-2 grid gap-8">
-              <ImageSolver />
+            <div className="grid grid-cols-1 xl:grid-cols-5 gap-8 items-start">
+                <div className="xl:col-span-3 grid gap-8">
+                    <ImageSolver />
+                </div>
+                <div className="xl:col-span-2 grid gap-8">
+                    <AlgorithmGuide />
+                </div>
+                <div className="xl:col-span-5">
+                    <SpeedTimer />
+                </div>
             </div>
-            <div className="lg:col-span-1 grid gap-8">
-              <SpeedTimer />
-            </div>
-          </div>
-          <div className="mt-8">
-            <AlgorithmGuide />
-          </div>
         </main>
          <footer className="border-t py-4 text-center text-sm text-muted-foreground bg-card/50 backdrop-blur-sm">
             <p>Master the cube, one turn at a time.</p>
