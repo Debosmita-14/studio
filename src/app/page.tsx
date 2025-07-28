@@ -1,7 +1,7 @@
 
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Header } from '@/components/header';
 import { ImageSolver } from '@/components/image-solver';
 import { AlgorithmGuide } from '@/components/algorithm-guide';
@@ -24,6 +24,9 @@ import {
   List,
   Users,
   Box,
+  Wand2,
+  BookOpen,
+  Timer,
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '@/components/ui/dialog';
 import { SettingsPage } from '@/components/settings-page';
@@ -32,6 +35,21 @@ import { Community } from '@/components/community';
 
 
 export default function Home() {
+  const [activeView, setActiveView] = useState('solver');
+
+  const renderActiveView = () => {
+    switch (activeView) {
+      case 'solver':
+        return <ImageSolver />;
+      case 'guide':
+        return <AlgorithmGuide />;
+      case 'timer':
+        return <SpeedTimer />;
+      default:
+        return <ImageSolver />;
+    }
+  }
+
   return (
     <SidebarProvider>
       <Sidebar>
@@ -46,6 +64,29 @@ export default function Home() {
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupLabel>Features</SidebarGroupLabel>
+            <SidebarMenu>
+               <SidebarMenuItem>
+                  <SidebarMenuButton tooltip="AI Solver" onClick={() => setActiveView('solver')} isActive={activeView === 'solver'}>
+                      <Wand2 />
+                      AI Solver
+                  </SidebarMenuButton>
+               </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton tooltip="Algorithm Guide" onClick={() => setActiveView('guide')} isActive={activeView === 'guide'}>
+                        <BookOpen />
+                        Algorithm Guide
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton tooltip="Speed Timer" onClick={() => setActiveView('timer')} isActive={activeView === 'timer'}>
+                        <Timer />
+                        Speed Timer
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+           <SidebarGroup>
+            <SidebarGroupLabel>Resources & Settings</SidebarGroupLabel>
             <SidebarMenu>
                <SidebarMenuItem>
                   <Dialog>
@@ -108,17 +149,7 @@ export default function Home() {
       <SidebarInset>
         <Header />
         <main className="flex-1 p-4 sm:p-6 md:p-8">
-            <div className="grid grid-cols-1 xl:grid-cols-5 gap-8 items-start">
-                <div className="xl:col-span-3 grid gap-8">
-                    <ImageSolver />
-                </div>
-                <div className="xl:col-span-2 grid gap-8">
-                    <AlgorithmGuide />
-                </div>
-                <div className="xl:col-span-5">
-                    <SpeedTimer />
-                </div>
-            </div>
+            {renderActiveView()}
         </main>
          <footer className="border-t py-4 text-center text-sm text-muted-foreground bg-card/50 backdrop-blur-sm">
             <p>Master the cube, one turn at a time.</p>
