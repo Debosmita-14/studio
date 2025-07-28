@@ -25,7 +25,10 @@ export function AlgorithmGuide() {
   const [moves, setMoves] = React.useState<string[]>([]);
 
   const handleMoveClick = (algorithm: string[]) => {
-    setMoves(algorithm);
+    setMoves([]); 
+    setTimeout(() => {
+        setMoves(algorithm);
+    }, 0);
   };
 
   return (
