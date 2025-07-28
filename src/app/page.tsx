@@ -6,36 +6,19 @@ import { Header } from '@/components/header';
 import { ImageSolver } from '@/components/image-solver';
 import { AlgorithmGuide } from '@/components/algorithm-guide';
 import { SpeedTimer } from '@/components/speed-timer';
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarProvider,
-  SidebarTrigger,
-} from '@/components/ui/sidebar';
-import {
-  Settings,
-  List,
-  Users,
-  Box,
-  Wand2,
-  BookOpen,
-  Timer,
-} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Wand2, BookOpen, Timer, Settings, List, Users, LayoutGrid } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '@/components/ui/dialog';
 import { SettingsPage } from '@/components/settings-page';
 import { NotationGuide } from '@/components/notation-guide';
 import { Community } from '@/components/community';
 
-
 export default function Home() {
   const [activeView, setActiveView] = useState('solver');
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isNotationOpen, setIsNotationOpen] = useState(false);
+  const [isCommunityOpen, setIsCommunityOpen] = useState(false);
 
   const renderActiveView = () => {
     switch (activeView) {
@@ -48,114 +31,88 @@ export default function Home() {
       default:
         return <ImageSolver />;
     }
-  }
+  };
+
+  const navItems = [
+    { id: 'solver', label: 'AI Solver', icon: Wand2 },
+    { id: 'guide', label: 'Algorithm Guide', icon: BookOpen },
+    { id: 'timer', label: 'Speed Timer', icon: Timer },
+  ];
 
   return (
-    <SidebarProvider>
-      <Sidebar>
-        <SidebarHeader>
-           <div className="flex items-center gap-2">
-              <Box className="h-8 w-8 text-primary" />
-              <h1 className="text-2xl font-bold text-primary font-headline">
-                Cube Master
-              </h1>
-            </div>
-        </SidebarHeader>
-        <SidebarContent className="flex flex-col justify-between">
-          <SidebarGroup>
-            <SidebarGroupLabel>Resources & Settings</SidebarGroupLabel>
-            <SidebarMenu>
-               <SidebarMenuItem>
-                  <Dialog>
-                    <DialogTrigger asChild>
-                       <SidebarMenuButton tooltip="Settings">
-                          <Settings />
-                          Settings
-                       </SidebarMenuButton>
-                    </DialogTrigger>
-                    <DialogContent className="max-w-xl">
-                      <DialogHeader>
-                          <DialogTitle>Settings</DialogTitle>
-                          <DialogDescription>Customize your experience.</DialogDescription>
-                      </DialogHeader>
-                      <SettingsPage />
-                    </DialogContent>
-                  </Dialog>
-               </SidebarMenuItem>
-               <SidebarMenuItem>
-                 <Dialog>
-                    <DialogTrigger asChild>
-                       <SidebarMenuButton tooltip="Move Notation Reference">
-                          <List />
-                          Notation Guide
-                       </SidebarMenuButton>
-                    </DialogTrigger>
-                    <DialogContent className="max-w-2xl">
-                        <DialogHeader>
-                            <DialogTitle>Move Notation Reference</DialogTitle>
-                            <DialogDescription>The language of cubing. Understand the moves to master the algorithms.</DialogDescription>
-                        </DialogHeader>
-                        <NotationGuide />
-                    </DialogContent>
-                 </Dialog>
-               </SidebarMenuItem>
-                <SidebarMenuItem>
-                   <Dialog>
-                      <DialogTrigger asChild>
-                         <SidebarMenuButton tooltip="Community Links">
-                            <Users />
-                            Community
-                         </SidebarMenuButton>
-                      </DialogTrigger>
-                      <DialogContent>
-                          <DialogHeader>
-                              <DialogTitle>Community Resources</DialogTitle>
-                              <DialogDescription>
-                                  Connect with other cubers, share tips, and compete!
-                              </DialogDescription>
-                          </DialogHeader>
-                          <Community />
-                      </DialogContent>
-                  </Dialog>
-                </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroup>
+    <div className="flex flex-col min-h-screen">
+      <Dialog open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
+          <DialogContent className="max-w-xl">
+            <DialogHeader>
+              <DialogTitle>Settings</DialogTitle>
+              <DialogDescription>Customize your experience.</DialogDescription>
+            </DialogHeader>
+            <SettingsPage />
+          </DialogContent>
+      </Dialog>
+       <Dialog open={isNotationOpen} onOpenChange={setIsNotationOpen}>
+          <DialogContent className="max-w-2xl">
+              <DialogHeader>
+                  <DialogTitle>Move Notation Reference</DialogTitle>
+                  <DialogDescription>The language of cubing. Understand the moves to master the algorithms.</DialogDescription>
+              </DialogHeader>
+              <NotationGuide />
+          </DialogContent>
+       </Dialog>
+        <Dialog open={isCommunityOpen} onOpenChange={setIsCommunityOpen}>
+           <DialogContent>
+               <DialogHeader>
+                   <DialogTitle>Community Resources</DialogTitle>
+                   <DialogDescription>
+                       Connect with other cubers, share tips, and compete!
+                   </DialogDescription>
+               </DialogHeader>
+               <Community />
+           </DialogContent>
+       </Dialog>
+      
+      <Header 
+        onSettingsClick={() => setIsSettingsOpen(true)}
+        onNotationClick={() => setIsNotationOpen(true)}
+        onCommunityClick={() => setIsCommunityOpen(true)}
+      />
+      <main className="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 md:p-8">
+        {renderActiveView()}
+      </main>
 
-          <SidebarGroup>
-            <SidebarGroupLabel>Features</SidebarGroupLabel>
-            <SidebarMenu className="flex-row md:flex-col lg:flex-row items-center justify-center md:justify-start lg:justify-center gap-2">
-               <SidebarMenuItem className="w-full">
-                  <SidebarMenuButton className="w-full justify-center" tooltip="AI Solver" onClick={() => setActiveView('solver')} isActive={activeView === 'solver'}>
-                      <Wand2 />
-                      <span className="group-data-[collapsible=icon]:hidden">Solver</span>
-                  </SidebarMenuButton>
-               </SidebarMenuItem>
-                <SidebarMenuItem className="w-full">
-                    <SidebarMenuButton className="w-full justify-center" tooltip="Algorithm Guide" onClick={() => setActiveView('guide')} isActive={activeView === 'guide'}>
-                        <BookOpen />
-                        <span className="group-data-[collapsible=icon]:hidden">Guide</span>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem className="w-full">
-                    <SidebarMenuButton className="w-full justify-center" tooltip="Speed Timer" onClick={() => setActiveView('timer')} isActive={activeView === 'timer'}>
-                        <Timer />
-                        <span className="group-data-[collapsible=icon]:hidden">Timer</span>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroup>
-        </SidebarContent>
-      </Sidebar>
-
-      <SidebarInset>
-        <Header />
-        <main className="flex-1 p-4 sm:p-6 md:p-8">
-            {renderActiveView()}
-        </main>
-         <footer className="border-t py-4 text-center text-sm text-muted-foreground bg-card/50 backdrop-blur-sm">
-            <p>Master the cube, one turn at a time.</p>
-        </footer>
-      </SidebarInset>
-    </SidebarProvider>
+      <footer className="sticky bottom-0 z-50 md:hidden">
+        <nav className="flex justify-around items-center bg-card/80 backdrop-blur-sm border-t h-16">
+          {navItems.map((item) => (
+            <Button
+              key={item.id}
+              variant={activeView === item.id ? 'secondary' : 'ghost'}
+              className={`flex flex-col items-center justify-center h-full w-full rounded-none transition-colors duration-200 ${
+                activeView === item.id ? 'text-primary' : 'text-muted-foreground'
+              }`}
+              onClick={() => setActiveView(item.id)}
+            >
+              <item.icon className="h-6 w-6" />
+              <span className="text-xs mt-1">{item.label}</span>
+            </Button>
+          ))}
+        </nav>
+      </footer>
+       <footer className="hidden md:flex justify-center items-center py-4">
+         <div className="flex items-center gap-2 bg-card/80 backdrop-blur-sm border rounded-full p-2 shadow-lg">
+            {navItems.map((item) => (
+              <Button
+                key={item.id}
+                variant={activeView === item.id ? 'default' : 'ghost'}
+                size="lg"
+                className="rounded-full px-6 py-3 transition-all duration-300"
+                onClick={() => setActiveView(item.id)}
+              >
+                <item.icon className="mr-2 h-5 w-5" />
+                {item.label}
+              </Button>
+            ))}
+         </div>
+       </footer>
+    </div>
   );
 }
