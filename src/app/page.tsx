@@ -4,8 +4,8 @@ import { ImageSolver } from '@/components/image-solver';
 import { AlgorithmGuide } from '@/components/algorithm-guide';
 import { SpeedTimer } from '@/components/speed-timer';
 import { NotationGuide } from '@/components/notation-guide';
-import { BrainCircuit, BookOpen, Timer, List, Users } from 'lucide-react';
-import { Community } from '@/components/community';
+import { BrainCircuit, BookOpen, Timer, List, Settings } from 'lucide-react';
+import { SettingsPage } from '@/components/settings-page';
 
 export default function Home() {
   return (
@@ -26,8 +26,8 @@ export default function Home() {
             <TabsTrigger value="notation" className="py-2 text-xs sm:text-sm">
               <List className="mr-2 h-4 w-4" /> Move Notation
             </TabsTrigger>
-            <TabsTrigger value="community" className="py-2 text-xs sm:text-sm">
-              <Users className="mr-2 h-4 w-4" /> Community
+            <TabsTrigger value="settings" className="py-2 text-xs sm:text-sm">
+              <Settings className="mr-2 h-4 w-4" /> Settings
             </TabsTrigger>
           </TabsList>
           <TabsContent value="solve" className="mt-6">
@@ -42,8 +42,8 @@ export default function Home() {
           <TabsContent value="notation" className="mt-6">
             <NotationGuide />
           </TabsContent>
-          <TabsContent value="community" className="mt-6">
-            <Community />
+          <TabsContent value="settings" className="mt-6">
+            <SettingsPage />
           </TabsContent>
         </Tabs>
       </main>
