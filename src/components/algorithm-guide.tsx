@@ -23,12 +23,11 @@ const rouxAlgorithms = {
 
 export function AlgorithmGuide() {
   const [moves, setMoves] = React.useState<string[]>([]);
+  const [animationKey, setAnimationKey] = React.useState(0);
 
   const handleMoveClick = (algorithm: string[]) => {
-    setMoves([]); 
-    setTimeout(() => {
-        setMoves(algorithm);
-    }, 0);
+    setMoves(algorithm);
+    setAnimationKey(prevKey => prevKey + 1);
   };
 
   return (
@@ -144,7 +143,7 @@ export function AlgorithmGuide() {
                 <CardDescription>Click and drag to rotate the cube or watch an algorithm in action.</CardDescription>
             </CardHeader>
             <CardContent>
-                <Cube3D moves={moves} onMovesComplete={() => setMoves([])} />
+                <Cube3D key={animationKey} moves={moves} onMovesComplete={() => setMoves([])} />
             </CardContent>
         </Card>
       </div>
