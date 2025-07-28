@@ -23,7 +23,7 @@ export function AlgorithmGuide() {
                   <div>
                     <h3 className="font-bold text-lg">1. Cross</h3>
                     <p className="text-muted-foreground">Solve the white cross on the bottom face, with edge pieces matching the side center pieces.</p>
-                    <Image src="https://placehold.co/600x400.png" alt="A Rubik's cube with the white cross solved on one face." width={600} height={400} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="cube cross" />
+                    <Image src="https://placehold.co/600x400.png" alt="A Rubik's cube showing a solved white cross on the bottom face, with the white edge pieces correctly aligned with the red, green, orange, and blue center pieces." width={600} height={400} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="solved cross" />
                   </div>
                   <Separator />
                   <div>
