@@ -1,7 +1,6 @@
 "use client"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import Image from 'next/image';
 import Cube3D from '@/components/cube-3d';
 import { Separator } from './ui/separator';
 
@@ -23,25 +22,21 @@ export function AlgorithmGuide() {
                   <div>
                     <h3 className="font-bold text-lg">1. Cross</h3>
                     <p className="text-muted-foreground">Solve the white cross on the bottom face, with edge pieces matching the side center pieces.</p>
-                    <Image src="https://placehold.co/600x400.png" alt="A Rubik's cube showing a solved white cross on the bottom face, with the white edge pieces correctly aligned with the red, green, orange, and blue center pieces." width={600} height={400} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="solved white cross" />
                   </div>
                   <Separator />
                   <div>
                     <h3 className="font-bold text-lg">2. First Two Layers (F2L)</h3>
                     <p className="text-muted-foreground">Solve the first two layers simultaneously by pairing up a corner and an edge piece and inserting them.</p>
-                    <Image src="https://placehold.co/600x400.png" alt="A Rubik's cube with the first two layers completed." width={600} height={400} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="cube two layers" />
                   </div>
                    <Separator />
                   <div>
                     <h3 className="font-bold text-lg">3. Orient Last Layer (OLL)</h3>
                     <p className="text-muted-foreground">Orient all the pieces of the last layer so that the top face is all one color (yellow).</p>
-                    <Image src="https://placehold.co/600x400.png" alt="A Rubik's cube with the yellow face oriented, but the sides of the top layer are not yet permuted." width={600} height={400} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="yellow face oriented" />
                   </div>
                    <Separator />
                   <div>
                     <h3 className="font-bold text-lg">4. Permute Last Layer (PLL)</h3>
                     <p className="text-muted-foreground">Permute the pieces of the last layer to solve the cube completely.</p>
-                    <Image src="https://placehold.co/600x400.png" alt="A fully solved Rubik's cube, representing the completion of the PLL step." width={600} height={400} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="solved cube" />
                   </div>
                 </div>
               </AccordionContent>
@@ -54,25 +49,21 @@ export function AlgorithmGuide() {
                   <div>
                     <h3 className="font-bold text-lg">1. First Block</h3>
                     <p className="text-muted-foreground">Build a 1x2x3 block on one side of the cube, typically the left side.</p>
-                    <Image src="https://placehold.co/600x400.png" alt="A Rubik's cube showing the first 1x2x3 block built for the Roux method." width={600} height={400} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="roux first block" />
                   </div>
                   <Separator />
                   <div>
                     <h3 className="font-bold text-lg">2. Second Block</h3>
                     <p className="text-muted-foreground">Build a second 1x2x3 block on the opposite side, without disturbing the first block.</p>
-                    <Image src="https://placehold.co/600x400.png" alt="A Rubik's cube with two 1x2x3 blocks built on opposite sides." width={600} height={400} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="roux second block" />
                   </div>
                   <Separator />
                   <div>
                     <h3 className="font-bold text-lg">3. Corner-M-Slice-Edge (CMLL)</h3>
                     <p className="text-muted-foreground">Orient and permute the last four corners using a set of algorithms. This step also orients the last six edges.</p>
-                    <Image src="https://placehold.co/600x400.png" alt="A Rubik's cube showing the last four corners solved." width={600} height={400} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="roux cmll" />
                   </div>
                   <Separator />
                   <div>
                     <h3 className="font-bold text-lg">4. Last Six Edges (LSE)</h3>
                     <p className="text-muted-foreground">Solve the remaining six edges using only moves of the U-face and the M-slice to complete the cube.</p>
-                    <Image src="https://placehold.co/600x400.png" alt="A Rubik's cube with the last six edges being solved." width={600} height={400} className="rounded-md mt-2 w-full max-w-sm" data-ai-hint="roux lse" />
                   </div>
                 </div>
               </AccordionContent>
