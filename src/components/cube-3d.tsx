@@ -1,5 +1,5 @@
 'use client';
-import React, { useRef, useEffect, useMemo } from 'react';
+import React, { useRef, useEffect, useMemo, useCallback } from 'react';
 import * as THREE from 'three';
 
 const CUBE_SIZE = 3;
@@ -56,7 +56,7 @@ const Cube3D: React.FC<Cube3DProps> = ({ moves = [], onMovesComplete }) => {
   const sceneRef = useRef<THREE.Scene | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const cubeGroupRef = useRef<THREE.Group | null>(null);
-  const animationQueue = useRef<any[]>([]);
+  const animationQueue = useRef<(() => void)[]>([]);
   const isAnimating = useRef(false);
 
   const cubies = useMemo(() => {
@@ -93,31 +93,33 @@ const Cube3D: React.FC<Cube3DProps> = ({ moves = [], onMovesComplete }) => {
     return allCubies;
   }, []);
 
-  const animateMove = (move: () => void) => {
-    animationQueue.current.push(move);
-    processAnimationQueue();
-  };
+  const onAnimationComplete = useCallback(() => {
+    isAnimating.current = false;
+    if (animationQueue.current.length === 0) {
+        onMovesComplete?.();
+    } else {
+        processAnimationQueue();
+    }
+  }, [onMovesComplete]);
 
-  const processAnimationQueue = () => {
+  const processAnimationQueue = useCallback(() => {
     if (isAnimating.current || animationQueue.current.length === 0) {
       return;
     }
     isAnimating.current = true;
     const nextAnimation = animationQueue.current.shift();
-    nextAnimation();
-  };
-  
-  const onAnimationComplete = () => {
-      isAnimating.current = false;
-      if (animationQueue.current.length === 0) {
-          onMovesComplete?.();
-      } else {
-          processAnimationQueue();
-      }
-  };
+    if (nextAnimation) {
+      nextAnimation();
+    } else {
+        isAnimating.current = false;
+    }
+  }, []);
 
-  const rotateFace = (axis: 'x' | 'y' | 'z', layer: number, direction: number) => {
-    if (!sceneRef.current || !cubeGroupRef.current) return;
+  const rotateFace = useCallback((axis: 'x' | 'y' | 'z', layer: number, direction: number) => {
+    if (!sceneRef.current || !cubeGroupRef.current) {
+        onAnimationComplete();
+        return;
+    };
     
     const pivot = new THREE.Object3D();
     sceneRef.current.add(pivot);
@@ -164,23 +166,15 @@ const Cube3D: React.FC<Cube3DProps> = ({ moves = [], onMovesComplete }) => {
       }
     };
     requestAnimationFrame(animate);
-  };
+  }, [onAnimationComplete]);
   
-  useEffect(() => {
-    if(moves.length > 0) {
-      moves.forEach(moveStr => {
-        animateMove(() => executeMove(moveStr));
-      })
-    }
-  }, [moves]);
-
-  const executeMove = (move: string) => {
+  const executeMove = useCallback((move: string) => {
     const prime = move.includes("'");
     const double = move.includes("2");
     const moveChar = move.charAt(0).toUpperCase();
-    let direction = prime ? -1 : 1;
+    const direction = prime ? -1 : 1;
     
-    const moves: { [key: string]: () => void } = {
+    const moveMap: { [key: string]: () => void } = {
         'R': () => rotateFace('x', 2, direction),
         'L': () => rotateFace('x', 0, -direction),
         'U': () => rotateFace('y', 2, direction),
@@ -190,19 +184,49 @@ const Cube3D: React.FC<Cube3DProps> = ({ moves = [], onMovesComplete }) => {
         'M': () => rotateFace('x', 1, -direction),
     };
 
-    if (moves[moveChar]) {
+    if (moveMap[moveChar]) {
         if(double) {
-          // Queue two rotations
-          animationQueue.current.unshift(() => moves[moveChar]!());
-          animationQueue.current.unshift(() => moves[moveChar]!());
-          onAnimationComplete(); // Start the first of the two
+            animationQueue.current.unshift(moveMap[moveChar]);
+            animationQueue.current.unshift(moveMap[moveChar]);
         } else {
-          moves[moveChar]!();
+            animationQueue.current.unshift(moveMap[moveChar]);
         }
-    } else {
-        onAnimationComplete(); // If move is not recognized, just finish
     }
-  };
+  }, [rotateFace]);
+
+  useEffect(() => {
+    if(moves.length > 0 && !isAnimating.current) {
+      animationQueue.current = [];
+      for (const moveStr of moves) {
+        const prime = moveStr.includes("'");
+        const double = moveStr.includes("2");
+        const moveChar = moveStr.charAt(0).toUpperCase();
+        let direction = prime ? -1 : 1;
+        
+        const rotationFunc = (axis: 'x' | 'y' | 'z', layer: number, dir: number) => () => rotateFace(axis, layer, dir);
+
+        const moveActions: { [key: string]: () => void } = {
+            'R': rotationFunc('x', 2, direction),
+            'L': rotationFunc('x', 0, -direction),
+            'U': rotationFunc('y', 2, direction),
+            'D': rotationFunc('y', 0, -direction),
+            'F': rotationFunc('z', 2, direction),
+            'B': rotationFunc('z', 0, -direction),
+            'M': rotationFunc('x', 1, -direction),
+        };
+
+        if (moveActions[moveChar]) {
+            if(double) {
+                animationQueue.current.push(moveActions[moveChar]);
+                animationQueue.current.push(moveActions[moveChar]);
+            } else {
+                animationQueue.current.push(moveActions[moveChar]);
+            }
+        }
+      }
+      processAnimationQueue();
+    }
+  }, [moves, processAnimationQueue, rotateFace]);
 
 
   useEffect(() => {

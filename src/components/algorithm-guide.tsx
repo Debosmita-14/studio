@@ -46,7 +46,7 @@ export function AlgorithmGuide() {
                     <div className="flex justify-between items-center">
                       <h3 className="font-bold text-lg">1. Cross</h3>
                       <Button size="sm" variant="outline" onClick={() => handleMoveClick(cfopAlgorithms['Cross'])}>
-                        <Play className="mr-2 h-4 w-4" /> Animate
+                        <Play className="mr-2 h-4 w-4" /> Play
                       </Button>
                     </div>
                     <p className="text-muted-foreground mt-2">Solve the white cross on the bottom face, with edge pieces matching the side center pieces.</p>
@@ -56,7 +56,7 @@ export function AlgorithmGuide() {
                     <div className="flex justify-between items-center">
                       <h3 className="font-bold text-lg">2. First Two Layers (F2L)</h3>
                       <Button size="sm" variant="outline" onClick={() => handleMoveClick(cfopAlgorithms['F2L-1'])}>
-                         <Play className="mr-2 h-4 w-4" /> Animate
+                         <Play className="mr-2 h-4 w-4" /> Play
                       </Button>
                     </div>
                     <p className="text-muted-foreground mt-2">Solve the first two layers simultaneously by pairing up a corner and an edge piece and inserting them.</p>
@@ -66,7 +66,7 @@ export function AlgorithmGuide() {
                     <div className="flex justify-between items-center">
                       <h3 className="font-bold text-lg">3. Orient Last Layer (OLL)</h3>
                       <Button size="sm" variant="outline" onClick={() => handleMoveClick(cfopAlgorithms['OLL-1'])}>
-                         <Play className="mr-2 h-4 w-4" /> Animate
+                         <Play className="mr-2 h-4 w-4" /> Play
                       </Button>
                     </div>
                     <p className="text-muted-foreground mt-2">Orient all the pieces of the last layer so that the top face is all one color (yellow).</p>
@@ -76,7 +76,7 @@ export function AlgorithmGuide() {
                     <div className="flex justify-between items-center">
                       <h3 className="font-bold text-lg">4. Permute Last Layer (PLL)</h3>
                        <Button size="sm" variant="outline" onClick={() => handleMoveClick(cfopAlgorithms['PLL-1'])}>
-                         <Play className="mr-2 h-4 w-4" /> Animate
+                         <Play className="mr-2 h-4 w-4" /> Play
                       </Button>
                     </div>
                     <p className="text-muted-foreground mt-2">Permute the pieces of the last layer to solve the cube completely.</p>
@@ -93,7 +93,7 @@ export function AlgorithmGuide() {
                     <div className="flex justify-between items-center">
                       <h3 className="font-bold text-lg">1. First Block</h3>
                       <Button size="sm" variant="outline" onClick={() => handleMoveClick(rouxAlgorithms['First Block'])}>
-                         <Play className="mr-2 h-4 w-4" /> Animate
+                         <Play className="mr-2 h-4 w-4" /> Play
                       </Button>
                     </div>
                     <p className="text-muted-foreground mt-2">Build a 1x2x3 block on one side of the cube, typically the left side.</p>
@@ -103,7 +103,7 @@ export function AlgorithmGuide() {
                     <div className="flex justify-between items-center">
                       <h3 className="font-bold text-lg">2. Second Block</h3>
                       <Button size="sm" variant="outline" onClick={() => handleMoveClick(rouxAlgorithms['Second Block'])}>
-                         <Play className="mr-2 h-4 w-4" /> Animate
+                         <Play className="mr-2 h-4 w-4" /> Play
                       </Button>
                     </div>
                     <p className="text-muted-foreground mt-2">Build a second 1x2x3 block on the opposite side, without disturbing the first block.</p>
@@ -113,7 +113,7 @@ export function AlgorithmGuide() {
                     <div className="flex justify-between items-center">
                       <h3 className="font-bold text-lg">3. Corner-M-Slice-Edge (CMLL)</h3>
                       <Button size="sm" variant="outline" onClick={() => handleMoveClick(rouxAlgorithms['CMLL-1'])}>
-                         <Play className="mr-2 h-4 w-4" /> Animate
+                         <Play className="mr-2 h-4 w-4" /> Play
                       </Button>
                     </div>
                     <p className="text-muted-foreground mt-2">Orient and permute the last four corners using a set of algorithms. This step also orients the last six edges.</p>
@@ -123,7 +123,7 @@ export function AlgorithmGuide() {
                     <div className="flex justify-between items-center">
                       <h3 className="font-bold text-lg">4. Last Six Edges (LSE)</h3>
                       <Button size="sm" variant="outline" onClick={() => handleMoveClick(rouxAlgorithms['LSE-1'])}>
-                         <Play className="mr-2 h-4 w-4" /> Animate
+                         <Play className="mr-2 h-4 w-4" /> Play
                       </Button>
                     </div>
                     <p className="text-muted-foreground mt-2">Solve the remaining six edges using only moves of the U-face and the M-slice to complete the cube.</p>
