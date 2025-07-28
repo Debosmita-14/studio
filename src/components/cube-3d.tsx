@@ -168,32 +168,6 @@ const Cube3D: React.FC<Cube3DProps> = ({ moves = [], onMovesComplete }) => {
     requestAnimationFrame(animate);
   }, [onAnimationComplete]);
   
-  const executeMove = useCallback((move: string) => {
-    const prime = move.includes("'");
-    const double = move.includes("2");
-    const moveChar = move.charAt(0).toUpperCase();
-    const direction = prime ? -1 : 1;
-    
-    const moveMap: { [key: string]: () => void } = {
-        'R': () => rotateFace('x', 2, direction),
-        'L': () => rotateFace('x', 0, -direction),
-        'U': () => rotateFace('y', 2, direction),
-        'D': () => rotateFace('y', 0, -direction),
-        'F': () => rotateFace('z', 2, direction),
-        'B': () => rotateFace('z', 0, -direction),
-        'M': () => rotateFace('x', 1, -direction),
-    };
-
-    if (moveMap[moveChar]) {
-        if(double) {
-            animationQueue.current.unshift(moveMap[moveChar]);
-            animationQueue.current.unshift(moveMap[moveChar]);
-        } else {
-            animationQueue.current.unshift(moveMap[moveChar]);
-        }
-    }
-  }, [rotateFace]);
-
   useEffect(() => {
     if(moves.length > 0 && !isAnimating.current) {
       animationQueue.current = [];
