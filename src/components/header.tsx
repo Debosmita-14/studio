@@ -13,12 +13,10 @@ import { Avatar, AvatarFallback } from './ui/avatar';
 
 interface HeaderProps {
   onSettingsClick: () => void;
-  onNotationClick: () => void;
-  onCommunityClick: () => void;
 }
 
 
-export function Header({ onSettingsClick, onNotationClick, onCommunityClick }: HeaderProps) {
+export function Header({ onSettingsClick }: HeaderProps) {
   return (
     <header className="bg-card/80 backdrop-blur-sm sticky top-0 z-40 border-b">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
@@ -45,14 +43,6 @@ export function Header({ onSettingsClick, onNotationClick, onCommunityClick }: H
                     <DropdownMenuItem onClick={onSettingsClick}>
                         <Settings className="mr-2" />
                         <span>Settings</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={onNotationClick}>
-                        <List className="mr-2" />
-                        <span>Notation Guide</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={onCommunityClick}>
-                        <Users className="mr-2" />
-                        <span>Community</span>
                     </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
