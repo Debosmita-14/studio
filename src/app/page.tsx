@@ -61,31 +61,8 @@ export default function Home() {
               </h1>
             </div>
         </SidebarHeader>
-        <SidebarContent>
+        <SidebarContent className="flex flex-col justify-between">
           <SidebarGroup>
-            <SidebarGroupLabel>Features</SidebarGroupLabel>
-            <SidebarMenu>
-               <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="AI Solver" onClick={() => setActiveView('solver')} isActive={activeView === 'solver'}>
-                      <Wand2 />
-                      AI Solver
-                  </SidebarMenuButton>
-               </SidebarMenuItem>
-                <SidebarMenuItem>
-                    <SidebarMenuButton tooltip="Algorithm Guide" onClick={() => setActiveView('guide')} isActive={activeView === 'guide'}>
-                        <BookOpen />
-                        Algorithm Guide
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                    <SidebarMenuButton tooltip="Speed Timer" onClick={() => setActiveView('timer')} isActive={activeView === 'timer'}>
-                        <Timer />
-                        Speed Timer
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroup>
-           <SidebarGroup>
             <SidebarGroupLabel>Resources & Settings</SidebarGroupLabel>
             <SidebarMenu>
                <SidebarMenuItem>
@@ -140,6 +117,30 @@ export default function Home() {
                           <Community />
                       </DialogContent>
                   </Dialog>
+                </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+
+          <SidebarGroup>
+            <SidebarGroupLabel>Features</SidebarGroupLabel>
+            <SidebarMenu>
+               <SidebarMenuItem>
+                  <SidebarMenuButton tooltip="AI Solver" onClick={() => setActiveView('solver')} isActive={activeView === 'solver'}>
+                      <Wand2 />
+                      AI Solver
+                  </SidebarMenuButton>
+               </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton tooltip="Algorithm Guide" onClick={() => setActiveView('guide')} isActive={activeView === 'guide'}>
+                        <BookOpen />
+                        Algorithm Guide
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton tooltip="Speed Timer" onClick={() => setActiveView('timer')} isActive={activeView === 'timer'}>
+                        <Timer />
+                        Speed Timer
+                    </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroup>
