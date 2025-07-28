@@ -20,7 +20,7 @@ export default function Home() {
           <AlgorithmGuide />
         </div>
       </main>
-      <footer className="border-t py-4 text-center text-sm text-muted-foreground bg-card">
+      <footer className="border-t py-4 text-center text-sm text-muted-foreground bg-card/50 backdrop-blur-sm">
         <p>Master the cube, one turn at a time.</p>
       </footer>
     </div>

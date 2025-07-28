@@ -47,7 +47,7 @@ export function Header() {
                     <SettingsPage />
                 </DialogContent>
             </Dialog>
-          <Button asChild variant="outline">
+          <Button asChild>
             <Link href="/login">Sign In</Link>
           </Button>
         </div>

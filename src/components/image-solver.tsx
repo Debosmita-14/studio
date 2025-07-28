@@ -155,7 +155,7 @@ export function ImageSolver() {
           {result && result.steps && (
             <div className="overflow-auto">
               <Table>
-                <TableHeader className="sticky top-0 bg-card">
+                <TableHeader className="sticky top-0 bg-card/80 backdrop-blur-sm">
                   <TableRow>
                     <TableHead className="w-[100px]">Move</TableHead>
                     <TableHead>Description</TableHead>
