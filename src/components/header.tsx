@@ -1,7 +1,7 @@
 
 import Link from 'next/link';
 import { Button } from './ui/button';
-import { Box, Settings, List, Users, MoreVertical } from 'lucide-react';
+import { Box, Settings, List, Users, User } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,6 +9,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarFallback } from './ui/avatar';
 
 interface HeaderProps {
   onSettingsClick: () => void;
@@ -28,12 +29,16 @@ export function Header({ onSettingsClick, onNotationClick, onCommunityClick }: H
             </h1>
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-4">
            <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon">
-                        <MoreVertical />
-                         <span className="sr-only">More Options</span>
+                    <Button variant="ghost" size="icon" className="rounded-full">
+                       <Avatar>
+                          <AvatarFallback>
+                            <User />
+                          </AvatarFallback>
+                       </Avatar>
+                       <span className="sr-only">User Menu</span>
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
@@ -49,12 +54,11 @@ export function Header({ onSettingsClick, onNotationClick, onCommunityClick }: H
                         <Users className="mr-2" />
                         <span>Community</span>
                     </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                     <DropdownMenuItem asChild>
-                       <Link href="/login">Sign In</Link>
-                    </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
+            <Button asChild>
+                <Link href="/login">Sign In</Link>
+            </Button>
         </div>
       </div>
     </header>
