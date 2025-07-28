@@ -27,15 +27,11 @@ const notations = [
 
 export function NotationGuide() {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Move Notation Reference</CardTitle>
-        <CardDescription>The language of cubing. Understand the moves to master the algorithms.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="border rounded-lg">
+    <Card className="border-none shadow-none">
+      <CardContent className="p-0">
+        <div className="border rounded-lg max-h-[60vh] overflow-y-auto">
           <Table>
-            <TableHeader>
+            <TableHeader className="sticky top-0 bg-card">
               <TableRow>
                 <TableHead className="w-[150px]">Notation</TableHead>
                 <TableHead>Description</TableHead>

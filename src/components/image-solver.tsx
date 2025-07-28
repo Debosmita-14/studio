@@ -92,44 +92,44 @@ export function ImageSolver() {
   const allImagesUploaded = Object.values(imageData).every(img => img !== null);
 
   return (
-    <div className="grid md:grid-cols-2 gap-8 items-start">
-      <Card>
+    <Card className="grid md:grid-cols-2 gap-8 items-start w-full">
+        <div className="md:col-span-1">
+            <CardHeader>
+                <CardTitle>Solve with AI</CardTitle>
+                <CardDescription>Upload pictures for all six faces of your scrambled Rubik's Cube.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                {faces.map((face) => (
+                <div key={face} className="space-y-2">
+                    <Label htmlFor={`cube-image-${face}`} className="capitalize">{face} Face</Label>
+                    <Input id={`cube-image-${face}`} type="file" accept="image/*" onChange={handleFileChange(face)} ref={fileInputRefs[face]} className="file:text-primary"/>
+                    {imagePreviews[face] ? (
+                    <div className="relative aspect-square w-full mt-2 rounded-md overflow-hidden border-2 border-primary/50 shadow-inner">
+                        <Image src={imagePreviews[face]!} alt={`${face} face preview`} layout="fill" objectFit="cover" />
+                    </div>
+                    ) : (
+                    <div className="relative aspect-square w-full mt-2 rounded-md border-dashed border-2 flex flex-col items-center justify-center text-muted-foreground bg-muted/30">
+                        <Upload className="h-8 w-8" />
+                    </div>
+                    )}
+                </div>
+                ))}
+            </div>
+            </CardContent>
+            <CardFooter>
+            <Button onClick={handleSolve} disabled={loading || !allImagesUploaded} className="w-full">
+                {loading ? <Loader className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
+                {loading ? 'Analyzing...' : 'Solve my Cube!'}
+            </Button>
+            </CardFooter>
+        </div>
+      <div className="md:col-span-1">
         <CardHeader>
-          <CardTitle>1. Upload Cube Images</CardTitle>
-          <CardDescription>Upload clear pictures for all six faces of your scrambled Rubik's Cube.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-            {faces.map((face) => (
-              <div key={face} className="space-y-2">
-                <Label htmlFor={`cube-image-${face}`} className="capitalize">{face} Face</Label>
-                <Input id={`cube-image-${face}`} type="file" accept="image/*" onChange={handleFileChange(face)} ref={fileInputRefs[face]} className="file:text-primary"/>
-                {imagePreviews[face] ? (
-                  <div className="relative aspect-square w-full mt-2 rounded-md overflow-hidden border-2 border-primary/50 shadow-inner">
-                    <Image src={imagePreviews[face]!} alt={`${face} face preview`} layout="fill" objectFit="cover" />
-                  </div>
-                ) : (
-                  <div className="relative aspect-square w-full mt-2 rounded-md border-dashed border-2 flex flex-col items-center justify-center text-muted-foreground bg-muted/30">
-                    <Upload className="h-8 w-8" />
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </CardContent>
-        <CardFooter>
-          <Button onClick={handleSolve} disabled={loading || !allImagesUploaded} className="w-full">
-            {loading ? <Loader className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
-            {loading ? 'Analyzing...' : 'Solve my Cube!'}
-          </Button>
-        </CardFooter>
-      </Card>
-      <Card className="sticky top-24">
-        <CardHeader>
-          <CardTitle>2. Follow The Steps</CardTitle>
+          <CardTitle>Solution Steps</CardTitle>
           <CardDescription>The solution steps will appear here after analysis.</CardDescription>
         </CardHeader>
-        <CardContent className="min-h-[300px]">
+        <CardContent className="min-h-[300px] max-h-[500px] overflow-auto">
           {loading && (
              <div className="space-y-4">
                <div className="flex items-center space-x-2">
@@ -153,7 +153,7 @@ export function ImageSolver() {
             </Alert>
           )}
           {result && result.steps && (
-            <div className="max-h-[500px] overflow-auto">
+            <div className="overflow-auto">
               <Table>
                 <TableHeader className="sticky top-0 bg-card">
                   <TableRow>
@@ -178,7 +178,7 @@ export function ImageSolver() {
             </div>
            )}
         </CardContent>
-      </Card>
-    </div>
+      </div>
+    </Card>
   );
 }
