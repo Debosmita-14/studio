@@ -32,6 +32,24 @@ interface Cube3DProps {
   onMovesComplete?: () => void;
 }
 
+const attach = (child: THREE.Object3D, scene: THREE.Scene, parent: THREE.Object3D) => {
+    parent.updateWorldMatrix(true, false);
+    const parentInverse = parent.matrixWorld.clone().invert();
+    child.applyMatrix4(parentInverse);
+    scene.remove(child);
+    parent.add(child);
+    child.updateWorldMatrix(true, false);
+};
+
+const detach = (child: THREE.Object3D, parent: THREE.Object3D, scene: THREE.Scene) => {
+    parent.updateWorldMatrix(true, false);
+    child.applyMatrix4(parent.matrixWorld);
+    parent.remove(child);
+    scene.add(child);
+    child.updateWorldMatrix(true, false);
+};
+
+
 const Cube3D: React.FC<Cube3DProps> = ({ moves = [], onMovesComplete }) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
@@ -116,7 +134,7 @@ const Cube3D: React.FC<Cube3DProps> = ({ moves = [], onMovesComplete }) => {
     });
 
     cubiesToRotate.forEach(cubie => {
-       THREE.SceneUtils.attach(cubie, sceneRef.current!, pivot);
+       attach(cubie, sceneRef.current!, pivot);
     });
 
     const start = { angle: 0 };
@@ -139,7 +157,7 @@ const Cube3D: React.FC<Cube3DProps> = ({ moves = [], onMovesComplete }) => {
         pivot.updateMatrixWorld();
         
         cubiesToRotate.forEach(cubie => {
-          THREE.SceneUtils.detach(cubie, pivot, sceneRef.current!);
+          detach(cubie, pivot, sceneRef.current!);
         });
         sceneRef.current?.remove(pivot);
         onAnimationComplete();
@@ -169,6 +187,7 @@ const Cube3D: React.FC<Cube3DProps> = ({ moves = [], onMovesComplete }) => {
         'D': () => rotateFace('y', 0, -direction),
         'F': () => rotateFace('z', 2, direction),
         'B': () => rotateFace('z', 0, -direction),
+        'M': () => rotateFace('x', 1, -direction),
     };
 
     if (moves[moveChar]) {
@@ -263,29 +282,6 @@ const Cube3D: React.FC<Cube3DProps> = ({ moves = [], onMovesComplete }) => {
   }, [cubies]);
 
   return <div ref={mountRef} className="w-full h-64 md:h-80 rounded-lg cursor-grab active:cursor-grabbing" />;
-};
-
-// Need to add this to THREE's namespace for it to be available
-declare module 'three' {
-  export namespace SceneUtils {
-    export function attach(child: THREE.Object3D, scene: THREE.Scene, parent: THREE.Object3D): void;
-    export function detach(child: THREE.Object3D, parent: THREE.Object3D, scene: THREE.Scene): void;
-  }
-}
-// This is a polyfill because SceneUtils has been removed from three.js core
-THREE.SceneUtils.attach = function(child, scene, parent) {
-    parent.updateWorldMatrix(true, false);
-    const parentInverse = new THREE.Matrix4().copy(parent.matrixWorld).invert();
-    child.applyMatrix4(parentInverse);
-    scene.remove(child);
-    parent.add(child);
-};
-
-THREE.SceneUtils.detach = function(child, parent, scene) {
-    parent.updateWorldMatrix(true, false);
-    child.applyMatrix4(parent.matrixWorld);
-    parent.remove(child);
-    scene.add(child);
 };
 
 export default Cube3D;
