@@ -123,23 +123,23 @@ export default function Home() {
 
           <SidebarGroup>
             <SidebarGroupLabel>Features</SidebarGroupLabel>
-            <SidebarMenu>
-               <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="AI Solver" onClick={() => setActiveView('solver')} isActive={activeView === 'solver'}>
+            <SidebarMenu className="flex-row md:flex-col lg:flex-row items-center justify-center md:justify-start lg:justify-center gap-2">
+               <SidebarMenuItem className="w-full">
+                  <SidebarMenuButton className="w-full justify-center" tooltip="AI Solver" onClick={() => setActiveView('solver')} isActive={activeView === 'solver'}>
                       <Wand2 />
-                      AI Solver
+                      <span className="group-data-[collapsible=icon]:hidden">Solver</span>
                   </SidebarMenuButton>
                </SidebarMenuItem>
-                <SidebarMenuItem>
-                    <SidebarMenuButton tooltip="Algorithm Guide" onClick={() => setActiveView('guide')} isActive={activeView === 'guide'}>
+                <SidebarMenuItem className="w-full">
+                    <SidebarMenuButton className="w-full justify-center" tooltip="Algorithm Guide" onClick={() => setActiveView('guide')} isActive={activeView === 'guide'}>
                         <BookOpen />
-                        Algorithm Guide
+                        <span className="group-data-[collapsible=icon]:hidden">Guide</span>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
-                <SidebarMenuItem>
-                    <SidebarMenuButton tooltip="Speed Timer" onClick={() => setActiveView('timer')} isActive={activeView === 'timer'}>
+                <SidebarMenuItem className="w-full">
+                    <SidebarMenuButton className="w-full justify-center" tooltip="Speed Timer" onClick={() => setActiveView('timer')} isActive={activeView === 'timer'}>
                         <Timer />
-                        Speed Timer
+                        <span className="group-data-[collapsible=icon]:hidden">Timer</span>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
