@@ -32,24 +32,6 @@ interface Cube3DProps {
   onMovesComplete?: () => void;
 }
 
-const attach = (child: THREE.Object3D, scene: THREE.Scene, parent: THREE.Object3D) => {
-    parent.updateWorldMatrix(true, false);
-    const parentInverse = parent.matrixWorld.clone().invert();
-    child.applyMatrix4(parentInverse);
-    scene.remove(child);
-    parent.add(child);
-    child.updateWorldMatrix(true, false);
-};
-
-const detach = (child: THREE.Object3D, parent: THREE.Object3D, scene: THREE.Scene) => {
-    parent.updateWorldMatrix(true, false);
-    child.applyMatrix4(parent.matrixWorld);
-    parent.remove(child);
-    scene.add(child);
-    child.updateWorldMatrix(true, false);
-};
-
-
 const Cube3D: React.FC<Cube3DProps> = ({ moves = [], onMovesComplete }) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
@@ -122,7 +104,7 @@ const Cube3D: React.FC<Cube3DProps> = ({ moves = [], onMovesComplete }) => {
     };
     
     const pivot = new THREE.Object3D();
-    sceneRef.current.add(pivot);
+    cubeGroupRef.current.add(pivot);
 
     const cubiesToRotate: THREE.Mesh[] = [];
     const layerPosition = (layer - (CUBE_SIZE-1)/2) * CUBE_CONTAINER_SIZE;
@@ -135,9 +117,7 @@ const Cube3D: React.FC<Cube3DProps> = ({ moves = [], onMovesComplete }) => {
       }
     });
 
-    cubiesToRotate.forEach(cubie => {
-       attach(cubie, sceneRef.current!, pivot);
-    });
+    cubiesToRotate.forEach(cubie => pivot.attach(cubie));
 
     const start = { angle: 0 };
     const end = { angle: (Math.PI / 2) * direction };
@@ -158,10 +138,8 @@ const Cube3D: React.FC<Cube3DProps> = ({ moves = [], onMovesComplete }) => {
         pivot.rotation[axis] = end.angle;
         pivot.updateMatrixWorld();
         
-        cubiesToRotate.forEach(cubie => {
-          detach(cubie, pivot, sceneRef.current!);
-        });
-        sceneRef.current?.remove(pivot);
+        cubiesToRotate.forEach(cubie => cubeGroupRef.current?.attach(cubie));
+        cubeGroupRef.current?.remove(pivot);
         onAnimationComplete();
       }
     };
